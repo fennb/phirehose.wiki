@@ -28,7 +28,7 @@ See the _examples/sample.php_ file for a working example of this.
 
 It is highly recommended you familiarize yourself with the Twitter Streaming API documentation: http://dev.twitter.com/pages/streaming_api as this library aims to be a direct implementation of the recommendations described.
 
-For most users, you'll be interested in the [http://dev.twitter.com/pages/streaming_api_methods#statuses-sample sample] and [http://dev.twitter.com/pages/streaming_api_methods#statuses-filter filter] methods, as access to any further functionality requires activation by Twitter themselves.
+For most users, you'll be interested in the [sample](https://dev.twitter.com/docs/api/1.1/get/statuses/sample) and [filter](https://dev.twitter.com/docs/api/1.1/post/statuses/filter) methods, as access to any further functionality requires activation by Twitter themselves.
 
 Please note that this library is only intended to work in a CLI environment (_not_ embedded in a web-script and run by your webserver) and will likely require some form of multi-processing (either pcntl_fork() or entirely separate processes and some knowledge of how multi-processing works on your and your hosting providers operating systems). See below for more details.
 
@@ -70,7 +70,7 @@ As of Phirehose version 0.2.2 there is an example of a simple "ghetto queue" inc
 
 *_checkFilterPredicates()_*
 
-This method is only required/desirable if you're using the _filter_ method. It is called every ~5 seconds and is responsible for checking if filter predicates have changed for your application. See: [http://dev.twitter.com/pages/streaming_api_concepts#updating-filter-predicates]
+This method is only required/desirable if you're using the _filter_ method. It is called every ~5 seconds and is responsible for checking if filter predicates have changed for your application. See: [https://dev.twitter.com/docs/streaming-apis/parameters#track]
 
 Phirehose does most of the hard work for you in terms of ensuring that predicate updates happen as soon as possible (but not too often). All you have to do is make calls to _setTrack()_ and _setFollow()_ appropriately, and Phirehose will handle the reconnection/etc. For example, it may look something like (partial example):
 
